@@ -1,0 +1,9 @@
+# Orca が worktree を作るときに実行する準備。
+scripts:
+  setup: |
+    set -e
+    mise trust
+    mise install
+    mise run setup
+# 準備が終わってからエージェントを起動する。先に起動すると、プラグインが読み込まれない。
+setupAgentStartupPolicy: wait-for-setup

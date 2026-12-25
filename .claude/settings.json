@@ -1,4 +1,17 @@
 {
+  "permissions": {
+    "deny": [
+      "Agent(general-purpose)",
+      "Agent(claude)",
+      "Agent(fork)",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(claude-code-guide)",
+      "Agent(statusline-setup)",
+      "Workflow",
+      "EnterWorktree"
+    ]
+  },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
     "ponytail@ponytail": true,

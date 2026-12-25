@@ -1,0 +1,26 @@
+[tools]
+# 版を上げるときは、下の OWLDEX_RELEASE_VERSION と Claude Code のプラグインも同じ版に揃える。
+"github:owo-x-project/owldex" = "0.9.0"
+
+[env]
+# owldex は、この版と同じ版の公式プラグイン（plan など）を取得する。ないと owldex check が失敗する。
+OWLDEX_RELEASE_VERSION = "0.9.0"
+
+[tasks.setup]
+description = "エージェントのプラグインを、このフォルダで使えるようにする"
+# Claude Code はプラグインの有無をフォルダのパスごとに記録するので、worktree ごとに実行する。
+# どのコマンドも同じ設定ファイルに書くので、並行させず順に実行する。
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+if ! command -v claude >/dev/null; then
+  echo "claude がないので、Claude Code のプラグインは入れない"
+  exit 0
+fi
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin marketplace add owo-x-project/owldex
+claude plugin install superpowers@claude-plugins-official --scope project
+claude plugin install ponytail@ponytail --scope project
+claude plugin install owldex@owldex --scope project
+'''
