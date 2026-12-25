@@ -1,0 +1,31 @@
+{
+  "no-subagents": {
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent|define_subagent",
+        "hooks": [
+          {
+            "command": "echo '{\"decision\": \"deny\", \"reason\": \"組み込みのサブエージェントは使わない。AGENTS.md の「オーケストレーション（Orca）」に従い、Orca の worker を使う。\"}'"
+          }
+        ]
+      }
+    ]
+  },
+  "owldex": {
+    "SessionStart": [
+      {
+        "command": "for d in . ..; do [ -f \"$d/.agents/hooks/owldex.sh\" ] && exec sh \"$d/.agents/hooks/owldex.sh\" session-start; done; echo '{}'"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "command": "for d in . ..; do [ -f \"$d/.agents/hooks/owldex.sh\" ] && exec sh \"$d/.agents/hooks/owldex.sh\" post-edit; done; echo '{}'"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "owldex": {
+      "command": "mise",
+      "args": ["exec", "--", "owldex", "mcp"]
+    }
+  }
+}
