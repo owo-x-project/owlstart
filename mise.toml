@@ -20,6 +20,8 @@ fi
 claude plugin marketplace add anthropics/claude-plugins-official
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin marketplace add owo-x-project/owldex
+# 手元の一覧が古いと、上で固定した版と違うものが入る。
+claude plugin marketplace update owldex
 claude plugin install superpowers@claude-plugins-official --scope project
 claude plugin install ponytail@ponytail --scope project
 claude plugin install owldex@owldex --scope project
